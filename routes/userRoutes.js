@@ -1,24 +1,13 @@
 const express = require('express');
 const router = express.Router();
-
-const userController = require("../controllers/userController");
-
-
-router.get('/', (req, res) => {
-    res.send("User Page");
-});
+const userController = require('../controllers/userController');
 
 
-router.get('/getUser', userController.getUsers);
+router.get('/getusers',userController.getUsers)
+router.post('/addUser',userController.addUser)
+router.get('/logs',userController.getLogs);
+router.get('/clearLogs',userController.clearLogs);
+router.get('/serverInfo',userController.serverInfo);
 
-// REST style route
-router
-    .route('/users')
-    .get((req, res) => {
-        res.send("Get Users");
-    })
-    .post((req, res) => { 
-        res.send("Create User");
-    });
 
 module.exports = router;
